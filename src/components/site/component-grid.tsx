@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { demos } from "@/registry/demos";
-import { components } from "@/registry/meta";
+import { components, type ComponentMeta } from "@/registry/meta";
 import { ArrowRightIcon } from "./icons";
 
-export function ComponentGrid() {
+export function ComponentGrid({ items = components }: { items?: ComponentMeta[] }) {
   return (
     <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-      {components.map((c) => {
+      {items.map((c) => {
         const Demo = demos[c.slug];
         return (
           <article

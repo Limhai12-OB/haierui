@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ComponentGrid } from "@/components/site/component-grid";
+import { Suspense } from "react";
+import { FeaturedComponents, FeaturedComponentsSkeleton } from "@/components/site/featured-components";
 import { ArrowRightIcon } from "@/components/site/icons";
 import { components } from "@/registry/meta";
 import { BlurText } from "@/registry/ui/blur-text";
@@ -57,14 +58,29 @@ export default function Home() {
         </Marquee>
       </DotGrid>
 
-      <section className="mx-auto max-w-7xl px-4 pb-24 sm:px-6">
-        <div className="mb-8 flex items-end justify-between gap-4">
+      <section className="mx-auto max-w-7xl px-4 pb-24 pt-16 sm:px-6">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-white">All components</h2>
-            <p className="mt-1 text-zinc-600 dark:text-zinc-400">Try them right here. Click any card for the code.</p>
+            <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-white">Featured components</h2>
+            <p className="mt-1 text-zinc-600 dark:text-zinc-400">
+              A random handful, new every visit. Try them right here, or click a card for the code.
+            </p>
           </div>
+          <Link href="/components" className="hidden items-center gap-2 rounded-full border border-zinc-300 px-5 py-2.5 text-sm font-medium text-zinc-900 transition hover:bg-zinc-900/5 dark:border-white/15 dark:text-white dark:hover:bg-white/5 sm:inline-flex">
+            See all {components.length} <ArrowRightIcon />
+          </Link>
         </div>
-        <ComponentGrid />
+        <Suspense fallback={<FeaturedComponentsSkeleton />}>
+          <FeaturedComponents />
+        </Suspense>
+        <div className="mt-12 flex justify-center">
+          <Link
+            href="/components"
+            className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition hover:bg-zinc-700 bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+          >
+            See all {components.length} components <ArrowRightIcon />
+          </Link>
+        </div>
       </section>
     </main>
   );
