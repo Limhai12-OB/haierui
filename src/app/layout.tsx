@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/site/site-header";
 import { ThemeScript } from "@/components/site/theme-script";
@@ -35,7 +36,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         <div className="flex-1">{children}</div>
         <footer className="border-t border-zinc-200 dark:border-white/10 py-8 text-center text-sm text-zinc-500">
-          HaierUI · Free to copy, use and modify in any project.
+          HaierUI · Components are{" "}
+          <Link href="/license" className="underline underline-offset-4 transition hover:text-zinc-900 dark:hover:text-white">
+            MIT licensed
+          </Link>
+          .
         </footer>
       </body>
     </html>
