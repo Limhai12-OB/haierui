@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HaierUI
 
-## Getting Started
+Animated React & Next.js components you can copy and paste. Built with Tailwind CSS and [Motion](https://motion.dev), with light and dark mode support.
 
-First, run the development server:
+No package to install: pick a component, copy the code into your project, and make it yours.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Components
+
+45 components across 9 categories: buttons, cards, backgrounds, text effects, navigation, inputs, feedback (toasts and loaders), data display and layout.
+
+## Using a component
+
+1. Install the dependencies listed on the component's page (most need `motion`).
+2. Copy the code into `components/ui/<name>.tsx`.
+3. Import and use it.
+
+Requirements: React 18+ and Tailwind CSS. For the Next.js App Router, keep the `"use client"` directive; for plain React (Vite etc.) you can drop it.
+
+### Dark mode
+
+Components use Tailwind's `dark:` variant. If you toggle dark mode with a `.dark` class (instead of the system setting), add this to your global CSS (Tailwind v4):
+
+```css
+@custom-variant dark (&:where(.dark, .dark *));
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Running the site locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open http://localhost:3000.
 
-## Learn More
+## Adding a component
 
-To learn more about Next.js, take a look at the following resources:
+1. Write the component in `src/registry/ui/<slug>.tsx`.
+2. Write a usage example in `src/registry/demos/<slug>.tsx`.
+3. Add an entry to `src/registry/meta.ts` and `src/registry/demos.ts`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`npm run dev` and `npm run build` regenerate the syntax-highlighted code automatically (`npm run registry` does it manually).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[MIT](./LICENSE)

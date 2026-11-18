@@ -1,69 +1,71 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ComponentGrid } from "@/components/site/component-grid";
+import { ArrowRightIcon } from "@/components/site/icons";
+import { components } from "@/registry/meta";
+import { BlurText } from "@/registry/ui/blur-text";
+import { DotGrid } from "@/registry/ui/dot-grid";
+import { Marquee } from "@/registry/ui/marquee";
+
+const stack = ["React", "Next.js", "Tailwind CSS", "Motion", "TypeScript", "Copy & paste", "No lock-in"];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main>
+      <DotGrid
+        className="border-b border-zinc-200/70 text-zinc-900/10 dark:border-white/5 dark:text-white/[0.07]"
+        radius={160}
+      >
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 -top-40 mx-auto h-[480px] max-w-3xl rounded-full bg-gradient-to-r from-orange-500/25 via-rose-500/20 to-fuchsia-500/20 blur-3xl"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+        <div className="relative mx-auto max-w-4xl px-4 pb-16 pt-24 text-center sm:px-6 sm:pt-32">
+          <p className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-zinc-200 dark:border-white/10 bg-zinc-900/[0.04] dark:bg-white/5 px-3 py-1 text-xs text-zinc-700 dark:text-zinc-300">
+            <span className="size-1.5 rounded-full bg-orange-400" />
+            {components.length} animated components · free forever
           </p>
+          <BlurText
+            as="h1"
+            text="Animated components you can copy and paste."
+            className="text-balance text-4xl font-semibold tracking-tight text-zinc-900 dark:text-white sm:text-6xl"
+          />
+          <p className="mx-auto mt-6 max-w-xl text-pretty text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
+            Polished, motion-rich UI for React and Next.js. No package to install — grab the code,
+            drop it in your project, and make it yours.
+          </p>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/components"
+              className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition hover:bg-zinc-700 bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+            >
+              Browse components <ArrowRightIcon />
+            </Link>
+            <Link
+              href={`/components/${components[0].slug}`}
+              className="rounded-full border border-zinc-300 dark:border-white/15 px-6 py-3 text-sm font-medium text-zinc-900 dark:text-white transition hover:bg-zinc-900/5 dark:hover:bg-white/5"
+            >
+              See an example
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <Marquee className="mx-auto max-w-3xl pb-20" duration={30}>
+          {stack.map((item) => (
+            <span key={item} className="whitespace-nowrap text-sm font-medium text-zinc-500">
+              {item} <span className="ml-4 text-zinc-300 dark:text-zinc-700">✦</span>
+            </span>
+          ))}
+        </Marquee>
+      </DotGrid>
+
+      <section className="mx-auto max-w-7xl px-4 pb-24 sm:px-6">
+        <div className="mb-8 flex items-end justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-white">All components</h2>
+            <p className="mt-1 text-zinc-600 dark:text-zinc-400">Try them right here. Click any card for the code.</p>
+          </div>
         </div>
-      </main>
-    </div>
+        <ComponentGrid />
+      </section>
+    </main>
   );
 }
