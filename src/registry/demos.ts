@@ -1,4 +1,22 @@
 import type { ComponentType } from "react";
+import HoldButtonDemo from "./demos/hold-button";
+import LikeButtonDemo from "./demos/like-button";
+import FlipCardDemo from "./demos/flip-card";
+import RevealCardDemo from "./demos/reveal-card";
+import StarfieldDemo from "./demos/starfield";
+import WavyLinesDemo from "./demos/wavy-lines";
+import WavyTextDemo from "./demos/wavy-text";
+import CircularTextDemo from "./demos/circular-text";
+import CollapsibleSidebarDemo from "./demos/collapsible-sidebar";
+import CommandPaletteDemo from "./demos/command-palette";
+import FloatingInputDemo from "./demos/floating-input";
+import StarRatingDemo from "./demos/star-rating";
+import StepperDemo from "./demos/stepper";
+import CircularProgressDemo from "./demos/circular-progress";
+import BarChartDemo from "./demos/bar-chart";
+import LineChartDemo from "./demos/line-chart";
+import ComparisonSliderDemo from "./demos/comparison-slider";
+import ShuffleGridDemo from "./demos/shuffle-grid";
 import AnimatedMenuDemo from "./demos/animated-menu";
 import ElasticSliderDemo from "./demos/elastic-slider";
 import GridPatternDemo from "./demos/grid-pattern";
@@ -91,4 +109,22 @@ export const demos: Record<string, ComponentType> = {
   "orbiting-circles": OrbitingCirclesDemo,
   "ripple-rings": RippleRingsDemo,
   "slot-counter": SlotCounterDemo,
+  "hold-button": HoldButtonDemo,
+  "like-button": LikeButtonDemo,
+  "flip-card": FlipCardDemo,
+  "reveal-card": RevealCardDemo,
+  "starfield": StarfieldDemo,
+  "wavy-lines": WavyLinesDemo,
+  "wavy-text": WavyTextDemo,
+  "circular-text": CircularTextDemo,
+  "collapsible-sidebar": CollapsibleSidebarDemo,
+  "command-palette": CommandPaletteDemo,
+  "floating-input": FloatingInputDemo,
+  "star-rating": StarRatingDemo,
+  "stepper": StepperDemo,
+  "circular-progress": CircularProgressDemo,
+  "bar-chart": BarChartDemo,
+  "line-chart": LineChartDemo,
+  "comparison-slider": ComparisonSliderDemo,
+  "shuffle-grid": ShuffleGridDemo,
 };

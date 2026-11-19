@@ -61,9 +61,8 @@ export function Highlighter({
           <motion.path
             d="M 101 6 C 46 3 6 14 6 31 C 6 49 52 57 104 55 C 158 53 195 43 194 27 C 193 11 150 3 92 8"
             fill="none"
-            strokeWidth="3.5"
+            strokeWidth="4"
             strokeLinecap="round"
-            vectorEffect="non-scaling-stroke"
             className={colorClassName ?? "stroke-orange-500 dark:stroke-orange-400"}
             // Hidden until it starts drawing, or the round line cap shows as a dot.
             initial={{ pathLength: 0, opacity: 0 }}
