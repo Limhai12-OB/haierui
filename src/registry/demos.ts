@@ -1,4 +1,15 @@
 import type { ComponentType } from "react";
+import FolderCardDemo from "./demos/folder-card";
+import MorphingDropdownDemo from "./demos/morphing-dropdown";
+import PaginationDemo from "./demos/pagination";
+import TagInputDemo from "./demos/tag-input";
+import PasswordInputDemo from "./demos/password-input";
+import AlertDemo from "./demos/alert";
+import UploadProgressDemo from "./demos/upload-progress";
+import DonutChartDemo from "./demos/donut-chart";
+import ContributionGraphDemo from "./demos/contribution-graph";
+import ExpandingGalleryDemo from "./demos/expanding-gallery";
+import ReorderListDemo from "./demos/reorder-list";
 import HoldButtonDemo from "./demos/hold-button";
 import LikeButtonDemo from "./demos/like-button";
 import FlipCardDemo from "./demos/flip-card";
@@ -127,4 +138,15 @@ export const demos: Record<string, ComponentType> = {
   "line-chart": LineChartDemo,
   "comparison-slider": ComparisonSliderDemo,
   "shuffle-grid": ShuffleGridDemo,
+  "folder-card": FolderCardDemo,
+  "morphing-dropdown": MorphingDropdownDemo,
+  "pagination": PaginationDemo,
+  "tag-input": TagInputDemo,
+  "password-input": PasswordInputDemo,
+  "alert": AlertDemo,
+  "upload-progress": UploadProgressDemo,
+  "donut-chart": DonutChartDemo,
+  "contribution-graph": ContributionGraphDemo,
+  "expanding-gallery": ExpandingGalleryDemo,
+  "reorder-list": ReorderListDemo,
 };
