@@ -1,6 +1,8 @@
 // Reads every component in src/registry/ui and its demo in src/registry/demos,
 // syntax-highlights them with Shiki and writes the result to
 // src/registry/__generated__/code.ts so the site never highlights at runtime.
+// It also writes public/r/<slug>.json (and public/r/index.json), the files the
+// `npx haierui add <slug>` CLI downloads from the deployed site.
 // Runs automatically before `npm run dev` and `npm run build`.
 
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
@@ -11,6 +13,20 @@ const root = path.resolve(import.meta.dirname, "..");
 const uiDir = path.join(root, "src/registry/ui");
 const demoDir = path.join(root, "src/registry/demos");
 const outDir = path.join(root, "src/registry/__generated__");
+const publicRegistryDir = path.join(root, "public/r");
+
+// npm packages a component imports, e.g. "motion/react" -> "motion". React is
+// assumed to be installed already, so it's left out.
+function packagesUsedBy(code) {
+  const names = new Set();
+  for (const [, spec] of code.matchAll(/from\s+"([^"]+)"/g)) {
+    if (spec.startsWith(".") || spec.startsWith("@/")) continue;
+    const parts = spec.split("/");
+    const name = spec.startsWith("@") ? parts.slice(0, 2).join("/") : parts[0];
+    if (name !== "react" && name !== "react-dom") names.add(name);
+  }
+  return [...names].sort();
+}
 
 const highlight = (code) =>
   codeToHtml(code, {
@@ -21,6 +37,7 @@ const highlight = (code) =>
 
 const files = (await readdir(uiDir)).filter((f) => f.endsWith(".tsx")).sort();
 const registry = {};
+const publicIndex = [];
 
 for (const file of files) {
   const slug = file.replace(/\.tsx$/, "");
@@ -43,6 +60,8 @@ for (const file of files) {
     react: { code: reactCode, html: await highlight(reactCode) },
     usage: { code: usageCode, html: usageCode ? await highlight(usageCode) : "" },
   };
+
+  publicIndex.push({ name: slug, dependencies: packagesUsedBy(nextCode) });
 }
 
 await mkdir(outDir, { recursive: true });
@@ -53,5 +72,18 @@ await writeFile(
     `export type RegistryCode = { fileName: string; next: CodeVariant; react: CodeVariant; usage: CodeVariant };\n\n` +
     `export const registryCode: Record<string, RegistryCode> = ${JSON.stringify(registry, null, 2)};\n`,
 );
+
+// Public registry for the CLI. The Next.js source (with "use client") is the
+// canonical file; the CLI strips the directive for non-Next projects.
+await mkdir(publicRegistryDir, { recursive: true });
+for (const file of files) {
+  const slug = file.replace(/\.tsx$/, "");
+  const entry = publicIndex.find((c) => c.name === slug);
+  await writeFile(
+    path.join(publicRegistryDir, `${slug}.json`),
+    JSON.stringify({ ...entry, files: [{ path: file, content: registry[slug].next.code + "\n" }] }, null, 2),
+  );
+}
+await writeFile(path.join(publicRegistryDir, "index.json"), JSON.stringify(publicIndex, null, 2));
 
 console.log(`[registry] generated code for ${files.length} components`);

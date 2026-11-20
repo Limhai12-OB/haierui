@@ -1,0 +1,28 @@
+{
+  "name": "haierui",
+  "version": "0.1.0",
+  "description": "Add animated React components from HaierUI to your project.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "haierui": "bin/haierui.mjs"
+  },
+  "files": [
+    "bin"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "react",
+    "nextjs",
+    "components",
+    "animation",
+    "motion",
+    "tailwind",
+    "cli"
+  ],
+  "scripts": {
+    "prepublishOnly": "node scripts/check-registry.mjs"
+  }
+}

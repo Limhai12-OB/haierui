@@ -10,6 +10,14 @@ No package to install: pick a component, copy the code into your project, and ma
 
 ## Using a component
 
+With the CLI, from your project's root:
+
+```bash
+npx haierui@latest add shimmer-button
+```
+
+It saves the file to `components/ui/` (or `src/components/ui/`) and installs what it needs. Or by hand:
+
 1. Install the dependencies listed on the component's page (most need `motion`).
 2. Copy the code into `components/ui/<name>.tsx`.
 3. Import and use it.
@@ -40,6 +48,14 @@ Open http://localhost:3000.
 3. Add an entry to `src/registry/meta.ts` and `src/registry/demos.ts`.
 
 `npm run dev` and `npm run build` regenerate the syntax-highlighted code automatically (`npm run registry` does it manually).
+
+## The CLI
+
+The `haierui` npm package lives in `packages/cli`. It downloads components from the deployed site's `/r/<slug>.json` files, which `scripts/build-registry.mjs` generates into `public/r/` on every dev and build.
+
+It reads from https://haierui.trylimhai.site (`DEFAULT_REGISTRY` in `packages/cli/bin/haierui.mjs`). To publish a new version, bump `version` in `packages/cli/package.json` and in the `VERSION` constant, then run `npm publish` from `packages/cli`.
+
+To try it against your local site, run `npm run dev` here, then from another project run `HAIERUI_REGISTRY=http://localhost:3000 node /path/to/packages/cli/bin/haierui.mjs add shimmer-button`.
 
 ## License
 
