@@ -1,4 +1,13 @@
 import type { ComponentType } from "react";
+import CopyButtonDemo from "./demos/copy-button";
+import PricingCardDemo from "./demos/pricing-card";
+import DigitalRainDemo from "./demos/digital-rain";
+import ProximityTextDemo from "./demos/proximity-text";
+import BottomNavigationDemo from "./demos/bottom-navigation";
+import FileDropzoneDemo from "./demos/file-dropzone";
+import NotificationBellDemo from "./demos/notification-bell";
+import GaugeDemo from "./demos/gauge";
+import DrawerDemo from "./demos/drawer";
 import FolderCardDemo from "./demos/folder-card";
 import MorphingDropdownDemo from "./demos/morphing-dropdown";
 import PaginationDemo from "./demos/pagination";
@@ -149,4 +158,13 @@ export const demos: Record<string, ComponentType> = {
   "contribution-graph": ContributionGraphDemo,
   "expanding-gallery": ExpandingGalleryDemo,
   "reorder-list": ReorderListDemo,
+  "copy-button": CopyButtonDemo,
+  "pricing-card": PricingCardDemo,
+  "digital-rain": DigitalRainDemo,
+  "proximity-text": ProximityTextDemo,
+  "bottom-navigation": BottomNavigationDemo,
+  "file-dropzone": FileDropzoneDemo,
+  "notification-bell": NotificationBellDemo,
+  "gauge": GaugeDemo,
+  "drawer": DrawerDemo,
 };
