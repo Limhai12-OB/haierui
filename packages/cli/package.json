@@ -1,5 +1,5 @@
 {
-  "name": "haierui",
+  "name": "@trylimhai/haierui",
   "version": "0.1.0",
   "description": "Add animated React components from HaierUI to your project.",
   "license": "MIT",
@@ -24,5 +24,14 @@
   ],
   "scripts": {
     "prepublishOnly": "node scripts/check-registry.mjs"
-  }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Limhai12-OB/haierui.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://haierui.trylimhai.site"
 }

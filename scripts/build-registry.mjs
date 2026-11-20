@@ -2,7 +2,7 @@
 // syntax-highlights them with Shiki and writes the result to
 // src/registry/__generated__/code.ts so the site never highlights at runtime.
 // It also writes public/r/<slug>.json (and public/r/index.json), the files the
-// `npx haierui add <slug>` CLI downloads from the deployed site.
+// `npx @trylimhai/haierui add <slug>` CLI downloads from the deployed site.
 // Runs automatically before `npm run dev` and `npm run build`.
 
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";

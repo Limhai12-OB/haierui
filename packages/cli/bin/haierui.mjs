@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // HaierUI CLI: copies components from the HaierUI registry into your project.
 //
-//   npx haierui add shimmer-button tilt-card
-//   npx haierui list
+//   npx @trylimhai/haierui add shimmer-button tilt-card
+//   npx @trylimhai/haierui list
 //
 // No dependencies: only Node built-ins (Node 18+ for fetch).
 
@@ -30,8 +30,8 @@ const HELP = `
 ${c.orange(c.bold("haierui"))} ${c.dim(`v${VERSION}`)}  Animated React components, copied into your project.
 
 ${c.bold("Usage")}
-  npx haierui add <component...>   Add one or more components
-  npx haierui list                 List every available component
+  npx @trylimhai/haierui add <component...>   Add one or more components
+  npx @trylimhai/haierui list                 List every available component
 
 ${c.bold("Options for add")}
   -p, --path <dir>     Where to put components ${c.dim("(default: src/components/ui or components/ui)")}
@@ -42,7 +42,7 @@ ${c.bold("Options for add")}
   -v, --version        Show the version
 
 ${c.bold("Example")}
-  npx haierui add shimmer-button tilt-card
+  npx @trylimhai/haierui add shimmer-button tilt-card
 `;
 
 function parseArgs(argv) {
@@ -60,7 +60,7 @@ function parseArgs(argv) {
     else if (arg === "--no-install") opts.install = false;
     else if (arg === "-p" || arg === "--path") opts.path = value();
     else if (arg === "--registry") opts.registry = value();
-    else if (arg.startsWith("-")) fail(`Unknown option ${arg}. Run ${c.bold("npx haierui --help")}.`);
+    else if (arg.startsWith("-")) fail(`Unknown option ${arg}. Run ${c.bold("npx @trylimhai/haierui --help")}.`);
     else opts._.push(arg);
   }
   return opts;
@@ -119,12 +119,12 @@ async function list(opts) {
   if (!Array.isArray(index)) fail("The registry index is missing or malformed.");
   console.log(`\n${c.bold(`${index.length} components`)}\n`);
   for (const item of index) console.log(`  ${item.name}`);
-  console.log(`\nAdd one with ${c.bold("npx haierui add <name>")}\n`);
+  console.log(`\nAdd one with ${c.bold("npx @trylimhai/haierui add <name>")}\n`);
 }
 
 async function add(opts) {
   const names = [...new Set(opts._.slice(1))];
-  if (!names.length) fail(`Name at least one component, e.g. ${c.bold("npx haierui add shimmer-button")}.`);
+  if (!names.length) fail(`Name at least one component, e.g. ${c.bold("npx @trylimhai/haierui add shimmer-button")}.`);
 
   const cwd = process.cwd();
   const pkg = await readPackageJson(cwd);
@@ -140,7 +140,7 @@ async function add(opts) {
     names.map(async (name) => {
       if (!/^[a-z0-9-]+$/.test(name)) fail(`"${name}" isn't a valid component name.`);
       const item = await fetchJson(`${registry}/r/${name}.json`);
-      if (!item) fail(`No component called "${name}". Run ${c.bold("npx haierui list")} to see them all.`);
+      if (!item) fail(`No component called "${name}". Run ${c.bold("npx @trylimhai/haierui list")} to see them all.`);
       return item;
     }),
   );
@@ -194,4 +194,4 @@ if (opts.version) console.log(VERSION);
 else if (opts.help || !command) console.log(HELP);
 else if (command === "add") await add(opts);
 else if (command === "list" || command === "ls") await list(opts);
-else fail(`Unknown command "${command}". Run ${c.bold("npx haierui --help")}.`);
+else fail(`Unknown command "${command}". Run ${c.bold("npx @trylimhai/haierui --help")}.`);

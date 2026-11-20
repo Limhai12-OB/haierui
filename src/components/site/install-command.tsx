@@ -22,9 +22,9 @@ export function InstallCommand({ packages }: { packages: string[] }) {
   return <CommandBox build={(pm) => `${installVerb[pm]} ${packages.join(" ")}`} />;
 }
 
-/** `npx haierui@latest add <slug>` and friends. */
+/** `npx @trylimhai/haierui@latest add <slug>` and friends. */
 export function CliCommand({ slug }: { slug: string }) {
-  return <CommandBox build={(pm) => `${runPackage[pm]} haierui@latest add ${slug}`} />;
+  return <CommandBox build={(pm) => `${runPackage[pm]} @trylimhai/haierui@latest add ${slug}`} />;
 }
 
 function CommandBox({ build }: { build: (pm: PackageManager) => string }) {

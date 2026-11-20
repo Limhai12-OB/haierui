@@ -1,4 +1,4 @@
-# haierui
+# @trylimhai/haierui
 
 Add animated React components from [HaierUI](https://github.com/Limhai12-OB/haierui) to your project. The CLI copies each component's source into your codebase, so you own it and can change anything.
 
@@ -7,22 +7,22 @@ Add animated React components from [HaierUI](https://github.com/Limhai12-OB/haie
 Run it from your project's root:
 
 ```bash
-npx haierui add shimmer-button
+npx @trylimhai/haierui add shimmer-button
 ```
 
 Add several at once:
 
 ```bash
-npx haierui add shimmer-button tilt-card toast
+npx @trylimhai/haierui add shimmer-button tilt-card toast
 ```
 
 See every component:
 
 ```bash
-npx haierui list
+npx @trylimhai/haierui list
 ```
 
-It works with pnpm, yarn and bun too (`pnpm dlx haierui add …`, `bunx haierui add …`).
+It works with pnpm, yarn and bun too (`pnpm dlx @trylimhai/haierui add …`, `bunx @trylimhai/haierui add …`).
 
 ## What it does
 

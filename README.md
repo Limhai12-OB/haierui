@@ -13,7 +13,7 @@ No package to install: pick a component, copy the code into your project, and ma
 With the CLI, from your project's root:
 
 ```bash
-npx haierui@latest add shimmer-button
+npx @trylimhai/haierui@latest add shimmer-button
 ```
 
 It saves the file to `components/ui/` (or `src/components/ui/`) and installs what it needs. Or by hand:
