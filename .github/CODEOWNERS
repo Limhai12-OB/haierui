@@ -1,0 +1,12 @@
+# Changes to these need the owner's review once "Require review from Code
+# Owners" is turned on in the main branch ruleset. They decide what runs on
+# your machine when you install, lint or build.
+package.json                @Limhai12-OB
+package-lock.json           @Limhai12-OB
+*.config.*                  @Limhai12-OB
+tsconfig.json               @Limhai12-OB
+.gitignore                  @Limhai12-OB
+/scripts/                   @Limhai12-OB
+/packages/cli/              @Limhai12-OB
+/.github/                   @Limhai12-OB
+/.githooks/                 @Limhai12-OB

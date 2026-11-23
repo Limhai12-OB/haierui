@@ -1,0 +1,4 @@
+#!/bin/sh
+# Blocks commits containing hidden or obfuscated code.
+# Enable once per clone: git config core.hooksPath .githooks
+exec node scripts/check-suspicious.mjs --staged

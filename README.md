@@ -60,3 +60,11 @@ To try it against your local site, run `npm run dev` here, then from another pro
 ## License
 
 [MIT](./LICENSE)
+
+## Security checks
+
+`npm run check` scans the repo for hidden or obfuscated code: overly long lines, code pushed off-screen with whitespace, encoded blobs, risky APIs like `eval` or `child_process`, unexpected `package.json` scripts and a missing `.env*` ignore rule. CI runs it before installing anything. To run it on every commit too:
+
+```bash
+git config core.hooksPath .githooks
+```
