@@ -1,4 +1,13 @@
 import type { ComponentType } from "react";
+import SlideButtonDemo from "./demos/slide-button";
+import ProductCardDemo from "./demos/product-card";
+import FlickeringGridDemo from "./demos/flickering-grid";
+import SplitFlapDemo from "./demos/split-flap";
+import BreadcrumbsDemo from "./demos/breadcrumbs";
+import NumberInputDemo from "./demos/number-input";
+import DialogDemo from "./demos/dialog";
+import RadarChartDemo from "./demos/radar-chart";
+import ResizablePanelsDemo from "./demos/resizable-panels";
 import CopyButtonDemo from "./demos/copy-button";
 import PricingCardDemo from "./demos/pricing-card";
 import DigitalRainDemo from "./demos/digital-rain";
@@ -167,4 +176,13 @@ export const demos: Record<string, ComponentType> = {
   "notification-bell": NotificationBellDemo,
   "gauge": GaugeDemo,
   "drawer": DrawerDemo,
+  "slide-button": SlideButtonDemo,
+  "product-card": ProductCardDemo,
+  "flickering-grid": FlickeringGridDemo,
+  "split-flap": SplitFlapDemo,
+  "breadcrumbs": BreadcrumbsDemo,
+  "number-input": NumberInputDemo,
+  "dialog": DialogDemo,
+  "radar-chart": RadarChartDemo,
+  "resizable-panels": ResizablePanelsDemo,
 };
