@@ -1,4 +1,22 @@
 import type { ComponentType } from "react";
+import GradientBorderButtonDemo from "./demos/gradient-border-button";
+import StatusButtonDemo from "./demos/status-button";
+import StackedCardsDemo from "./demos/stacked-cards";
+import ProfileCardDemo from "./demos/profile-card";
+import LightBeamsDemo from "./demos/light-beams";
+import FloatingBubblesDemo from "./demos/floating-bubbles";
+import GradientTextDemo from "./demos/gradient-text";
+import ScrollRevealTextDemo from "./demos/scroll-reveal-text";
+import HoverNavDemo from "./demos/hover-nav";
+import ScrollProgressDemo from "./demos/scroll-progress";
+import RangeSliderDemo from "./demos/range-slider";
+import ColorSwatchesDemo from "./demos/color-swatches";
+import SkeletonDemo from "./demos/skeleton";
+import StatusIndicatorDemo from "./demos/status-indicator";
+import SparklineDemo from "./demos/sparkline";
+import TimelineDemo from "./demos/timeline";
+import BentoGridDemo from "./demos/bento-grid";
+import MasonryGridDemo from "./demos/masonry-grid";
 import SlideButtonDemo from "./demos/slide-button";
 import ProductCardDemo from "./demos/product-card";
 import FlickeringGridDemo from "./demos/flickering-grid";
@@ -185,4 +203,22 @@ export const demos: Record<string, ComponentType> = {
   "dialog": DialogDemo,
   "radar-chart": RadarChartDemo,
   "resizable-panels": ResizablePanelsDemo,
+  "gradient-border-button": GradientBorderButtonDemo,
+  "status-button": StatusButtonDemo,
+  "stacked-cards": StackedCardsDemo,
+  "profile-card": ProfileCardDemo,
+  "light-beams": LightBeamsDemo,
+  "floating-bubbles": FloatingBubblesDemo,
+  "gradient-text": GradientTextDemo,
+  "scroll-reveal-text": ScrollRevealTextDemo,
+  "hover-nav": HoverNavDemo,
+  "scroll-progress": ScrollProgressDemo,
+  "range-slider": RangeSliderDemo,
+  "color-swatches": ColorSwatchesDemo,
+  "skeleton": SkeletonDemo,
+  "status-indicator": StatusIndicatorDemo,
+  "sparkline": SparklineDemo,
+  "timeline": TimelineDemo,
+  "bento-grid": BentoGridDemo,
+  "masonry-grid": MasonryGridDemo,
 };

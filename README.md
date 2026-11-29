@@ -6,7 +6,7 @@ No package to install: pick a component, copy the code into your project, and ma
 
 ## Components
 
-92 components across 9 categories: buttons, cards, backgrounds, text effects, navigation, inputs, feedback (toasts and loaders), data display and layout.
+110 components across 9 categories: buttons, cards, backgrounds, text effects, navigation, inputs, feedback (toasts and loaders), data display and layout.
 
 ## Using a component
 
