@@ -1,4 +1,22 @@
 import type { ComponentType } from "react";
+import PushButtonDemo from "./demos/push-button";
+import MorphButtonDemo from "./demos/morph-button";
+import TestimonialCardDemo from "./demos/testimonial-card";
+import MusicCardDemo from "./demos/music-card";
+import RetroGridDemo from "./demos/retro-grid";
+import HexagonGridDemo from "./demos/hexagon-grid";
+import MaskTextDemo from "./demos/mask-text";
+import FillTextDemo from "./demos/fill-text";
+import FloatingNavbarDemo from "./demos/floating-navbar";
+import TableOfContentsDemo from "./demos/table-of-contents";
+import SearchInputDemo from "./demos/search-input";
+import SelectDemo from "./demos/select";
+import TypingIndicatorDemo from "./demos/typing-indicator";
+import ResultIconDemo from "./demos/result-icon";
+import FunnelChartDemo from "./demos/funnel-chart";
+import SortableTableDemo from "./demos/sortable-table";
+import StickyScrollDemo from "./demos/sticky-scroll";
+import ScrollStackDemo from "./demos/scroll-stack";
 import GradientBorderButtonDemo from "./demos/gradient-border-button";
 import StatusButtonDemo from "./demos/status-button";
 import StackedCardsDemo from "./demos/stacked-cards";
@@ -221,4 +239,22 @@ export const demos: Record<string, ComponentType> = {
   "timeline": TimelineDemo,
   "bento-grid": BentoGridDemo,
   "masonry-grid": MasonryGridDemo,
+  "push-button": PushButtonDemo,
+  "morph-button": MorphButtonDemo,
+  "testimonial-card": TestimonialCardDemo,
+  "music-card": MusicCardDemo,
+  "retro-grid": RetroGridDemo,
+  "hexagon-grid": HexagonGridDemo,
+  "mask-text": MaskTextDemo,
+  "fill-text": FillTextDemo,
+  "floating-navbar": FloatingNavbarDemo,
+  "table-of-contents": TableOfContentsDemo,
+  "search-input": SearchInputDemo,
+  "select": SelectDemo,
+  "typing-indicator": TypingIndicatorDemo,
+  "result-icon": ResultIconDemo,
+  "funnel-chart": FunnelChartDemo,
+  "sortable-table": SortableTableDemo,
+  "sticky-scroll": StickyScrollDemo,
+  "scroll-stack": ScrollStackDemo,
 };

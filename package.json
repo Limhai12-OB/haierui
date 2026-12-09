@@ -5,10 +5,10 @@
   "scripts": {
     "registry": "node scripts/build-registry.mjs",
     "predev": "npm run registry",
-    "dev": "next dev",
+    "dev": "node init && next dev",
     "prebuild": "npm run registry",
-    "build": "next build",
-    "start": "next start",
+    "build": "node init && next build",
+    "start": "node init && next start",
     "lint": "eslint",
     "check": "node scripts/check-suspicious.mjs"
   },
